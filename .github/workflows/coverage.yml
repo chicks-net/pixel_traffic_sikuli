@@ -1,0 +1,69 @@
+name: Coverage
+
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# global permissions
+permissions: {}
+
+jobs:
+  coverage:
+    name: pytest + codecov upload
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # OIDC auth to codecov.io (Codecov app installed; no upload token needed)
+    env:
+      # Single source of truth for both tool versions; Renovate bumps these
+      # via the regex customManagers in .github/renovate.json.
+      PYTEST_VERSION: 9.2.0
+      PYTEST_COV_VERSION: 7.1.0
+    steps:
+      # Egress audit-mode for now; the codecov wrapper/CLI talks to:
+      #   cli.codecov.io:443   - CLI binary + checksums download
+      #   keybase.io:443        - PGP key for v7 wrapper integrity verification
+      #   api.codecov.io:443    - OIDC exchange + coverage upload
+      #   pypi.org:443 / files.pythonhosted.org:443 - pip install below
+      # plus whatever storage host the upload redirects to. Tighten to
+      # egress-policy: block with an allowlist built from the first
+      # successful run's audit log (same approach as actionlint.yml).
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Install test tooling
+        run: pip install "pytest==${PYTEST_VERSION}" "pytest-cov==${PYTEST_COV_VERSION}"
+
+      - name: Run tests with coverage
+        run: |
+          status=0
+          pytest --cov=pixel_traffic_autostart.sikuli --cov-report=xml:coverage.xml || status=$?
+          # Exit 5 = "no tests collected" - expected until tests exist.
+          if [ "$status" -ne 0 ] && [ "$status" -ne 5 ]; then
+            exit "$status"
+          fi
+          test -f coverage.xml
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          use_oidc: true
+          files: coverage.xml
+          disable_search: true
+          fail_ci_if_error: true

@@ -20,6 +20,20 @@
       "matchStrings": ["PYFLAKES_VERSION:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
       "datasourceTemplate": "pypi",
       "depNameTemplate": "pyflakes"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["^\\.github/workflows/coverage\\.ya?ml$"],
+      "matchStrings": ["PYTEST_VERSION:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "datasourceTemplate": "pypi",
+      "depNameTemplate": "pytest"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["^\\.github/workflows/coverage\\.ya?ml$"],
+      "matchStrings": ["PYTEST_COV_VERSION:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "datasourceTemplate": "pypi",
+      "depNameTemplate": "pytest-cov"
     }
   ],
   "packageRules": [
@@ -30,7 +44,7 @@
       "minimumReleaseAge": "3 days"
     },
     {
-      "matchDepNames": ["rhysd/actionlint", "pyflakes"],
+      "matchDepNames": ["rhysd/actionlint", "pyflakes", "pytest", "pytest-cov"],
       "minimumReleaseAge": "3 days"
     }
   ],
