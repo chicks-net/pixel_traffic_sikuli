@@ -1,5 +1,7 @@
 # Pixel Traffic Sikuli
 
+[![codecov](https://codecov.io/gh/chicks-net/pixel_traffic_sikuli/graph/badge.svg)](https://codecov.io/gh/chicks-net/pixel_traffic_sikuli)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/chicks-net/pixel_traffic_sikuli/badge)](https://scorecard.dev/viewer/?uri=github.com/chicks-net/pixel_traffic_sikuli)
 [![Open Source Love png2](https://badges.frapsoft.com/os/v2/open-source.png?v=103)](https://github.com/ellerbrock/open-source-badges/)
 [![GPLv2 license](https://img.shields.io/badge/License-GPLv2-blue.svg)](https://github.com/chicks-net/pixel_traffic_sikuli/blob/master/LICENSE)
 [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/chicks-net/pixel_traffic_sikuli/graphs/commit-activity)
