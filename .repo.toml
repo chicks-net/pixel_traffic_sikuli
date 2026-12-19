@@ -11,5 +11,5 @@ web_url = "https://github.com/chicks-net/pixel_traffic_sikuli"
 [flags]
 claude = false
 claude-review = false
-copilot-review = true
+copilot-review = false
 standard-release = true
