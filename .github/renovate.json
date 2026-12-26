@@ -7,7 +7,7 @@
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["^\\.github/workflows/actionlint\\.ya?ml$"],
+      "managerFilePatterns": ["/^\\.github\\/workflows\\/actionlint\\.ya?ml$/"],
       "matchStrings": ["ACTIONLINT_VERSION:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "rhysd/actionlint",
@@ -16,21 +16,21 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["^\\.github/workflows/actionlint\\.ya?ml$"],
+      "managerFilePatterns": ["/^\\.github\\/workflows\\/actionlint\\.ya?ml$/"],
       "matchStrings": ["PYFLAKES_VERSION:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
       "datasourceTemplate": "pypi",
       "depNameTemplate": "pyflakes"
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["^\\.github/workflows/coverage\\.ya?ml$"],
+      "managerFilePatterns": ["/^\\.github\\/workflows\\/coverage\\.ya?ml$/"],
       "matchStrings": ["PYTEST_VERSION:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
       "datasourceTemplate": "pypi",
       "depNameTemplate": "pytest"
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["^\\.github/workflows/coverage\\.ya?ml$"],
+      "managerFilePatterns": ["/^\\.github\\/workflows\\/coverage\\.ya?ml$/"],
       "matchStrings": ["PYTEST_COV_VERSION:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
       "datasourceTemplate": "pypi",
       "depNameTemplate": "pytest-cov"
